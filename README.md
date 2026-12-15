@@ -4,9 +4,7 @@ Nền tảng họp trực tuyến & Bảng vẽ cộng tác thời gian thực s
 
 ---
 
-## Khi tải code từ Git về: Ai làm ở đâu?
-
-Ngay khi `git clone` dự án về, bạn nhìn theo sơ đồ thư mục dưới đây để biết **chỗ làm chung** và **chỗ của từng thành viên**:
+Ngay khi `git clone` dự án về
 
 ```text
 Mini-Meeting-Whiteboard/
@@ -50,10 +48,10 @@ git clone https://github.com/Tzin-19/Mini-meeting-whiteboard.git
 cd Mini-meeting-whiteboard
 ```
 
-- **Nếu bạn là Thành viên 1 (Phòng họp & Video/Audio):**
+- **Hoài Trinh (Phòng họp & Video/Audio):**
   - Tạo nhánh: `git checkout -b feat/meeting-webrtc`
   - Làm ở các file gắn nhãn `[Thành viên 1]` và phối hợp các file `[Làm chung]`.
-- **Nếu bạn là Thành viên 2 (Bảng vẽ & Chat):**
+- **Hữu Thọ (Bảng vẽ & Chat):**
   - Tạo nhánh: `git checkout -b feat/whiteboard-chat`
   - Làm ở các file gắn nhãn `[Thành viên 2]` và phối hợp các file `[Làm chung]`.
 
@@ -61,21 +59,21 @@ cd Mini-meeting-whiteboard
 
 ---
 
-## Chi tiết công việc (Làm chung & Phụ trách riêng)
+## Chi tiết công việc 
 
-### 1. Phần làm chung (Thành viên 1 & Thành viên 2 cùng phối hợp)
+### 1. Phần làm chung 
 - **Khởi tạo nền tảng dự án:** Dựng khung `backend/` (`server.js`, `rooms/roomManager.js`, `sockets/index.js`) và `frontend/` (`App.jsx`, `services/socket.js`).
 - **Thống nhất quy ước giao tiếp:** Chốt danh sách sự kiện WebSocket và cấu trúc dữ liệu JSON giữa Client và Server.
 - **Ghép nối giao diện tổng thể (`MeetingRoom.jsx`):** Cùng ghép `VideoGrid`, `Whiteboard` và `ChatSidebar` vào chung một layout phòng họp hoàn chỉnh.
 - **Kiểm thử & GitHub:** Test đa người dùng, xử lý rớt mạng, review Pull Request cho nhau và merge vào `main`.
 
-### 2. Phần phụ trách chính của từng thành viên (Fullstack 50/50)
+### 2. Phần phụ trách chính của từng thành viên
 
-#### Thành viên 1: Phòng họp & Truyền tải Video/Audio (Backend + Frontend)
+#### Hoài Trinh: Phòng họp & Truyền tải Video/Audio 
 - **Backend:** Quản lý vòng đời phòng (`join-room`, `leave-room`, `disconnect`), WebRTC Signaling (`webrtc-offer`, `webrtc-answer`, `ice-candidate`, `media-state`).
 - **Frontend:** `Lobby.jsx`, `useWebRTC.js`, `VideoGrid.jsx` và các nút điều khiển (Mic, Camera, Chia sẻ màn hình, Rời phòng).
 
-#### Thành viên 2: Bảng vẽ cộng tác & Chat thời gian thực (Backend + Frontend)
+#### Hữu Thọ: Bảng vẽ cộng tác & Chat thời gian thực 
 - **Backend:** Nhận/broadcast nét vẽ (`draw-step`, `clear-board`), lưu lịch sử bảng vẽ (`sync-board`) và xử lý tin nhắn phòng (`chat-message`).
 - **Frontend:** `Whiteboard.jsx` (HTML5 Canvas, Pointer Events, tọa độ `0..1`, bút, tẩy, màu, độ dày, tải PNG) và `ChatSidebar.jsx`.
 

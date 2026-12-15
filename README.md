@@ -8,6 +8,8 @@ Nền tảng họp trực tuyến & Bảng vẽ cộng tác thời gian thực s
 - **Chat trong phòng họp:** Nhắn tin thời gian thực và theo dõi danh sách người tham gia.
 
 ## Tài liệu dự án
+- [Chạy thử bảng vẽ và chat bằng hai tab](./docs/WHITEBOARD_CHAT.md)
+- [Tích hợp vào phòng họp](./docs/INTEGRATION_GUIDE.md) · [Sự kiện Socket.IO](./docs/SOCKET_EVENTS.md) · [Kết quả kiểm thử](./docs/TEST_REPORT.md)
 - Xem chi tiết phân công công việc cho 2 thành viên tại: [PHAN_CONG_NHIEM_VU.md](./PHAN_CONG_NHIEM_VU.md)
 
 ## Cấu trúc dự án dự kiến

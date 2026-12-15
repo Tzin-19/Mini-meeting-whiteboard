@@ -4,57 +4,86 @@ Nền tảng họp trực tuyến & Bảng vẽ cộng tác thời gian thực s
 
 ---
 
-## Cấu trúc thư mục dự án
+## Khi tải code từ Git về: Ai làm ở đâu?
+
+Ngay khi `git clone` dự án về, bạn nhìn theo sơ đồ thư mục dưới đây để biết **chỗ làm chung** và **chỗ của từng thành viên**:
 
 ```text
 Mini-Meeting-Whiteboard/
-├── backend/                  # Máy chủ Node.js + Express + Socket.io
+├── backend/                          # Máy chủ Node.js + Express + Socket.io
 │   └── src/
-│       ├── rooms/            # Quản lý phòng họp & trạng thái bảng vẽ
-│       ├── sockets/          # Xử lý sự kiện WebSocket / WebRTC Signaling
-│       └── utils/            # Các hàm tiện ích dùng chung
-├── frontend/                 # Giao diện React + Vite + Tailwind CSS
+│       ├── server.js                 # [Làm chung] Khởi tạo Express, HTTP Server, Socket.io & CORS
+│       ├── rooms/                    # Quản lý dữ liệu phòng họp & bảng vẽ
+│       │   ├── roomManager.js        # [Làm chung] Khung Map quản lý phòng
+│       │   ├── peerStore.js          # [Thành viên 1] Danh sách thành viên & trạng thái Mic/Cam
+│       │   └── boardStore.js         # [Thành viên 2] Lưu lịch sử nét vẽ (sync-board)
+│       ├── sockets/                  # Xử lý sự kiện WebSocket
+│       │   ├── index.js              # [Làm chung] Đăng ký kết nối socket
+│       │   ├── meetingSocket.js      # [Thành viên 1] join/leave room & WebRTC Signaling
+│       │   └── whiteboardSocket.js   # [Thành viên 2] draw-step, clear-board & chat-message
+│       └── utils/                    # [Làm chung] Hàm tiện ích backend
+├── frontend/                         # Giao diện React + Vite + Tailwind CSS
 │   └── src/
-│       ├── components/       # Các component UI (Lobby, MeetingRoom, VideoGrid, Whiteboard, ChatSidebar)
-│       ├── hooks/            # Custom hooks (useWebRTC, ...)
-│       ├── services/         # Cấu hình kết nối Socket.io client
-│       └── utils/            # Các hàm hỗ trợ (tọa độ Canvas, định dạng thời gian, ...)
-├── PHAN_CONG_NHIEM_VU.md     # Chi tiết phân công nhiệm vụ 2 thành viên
+│       ├── App.jsx                   # [Làm chung] Điều hướng Lobby <-> MeetingRoom
+│       ├── services/
+│       │   └── socket.js             # [Làm chung] Kết nối Socket.io client
+│       ├── hooks/
+│       │   └── useWebRTC.js          # [Thành viên 1] Luồng Media & RTCPeerConnection
+│       ├── components/
+│       │   ├── MeetingRoom.jsx       # [Làm chung] Layout phòng họp ghép Video + Canvas + Chat
+│       │   ├── Lobby.jsx             # [Thành viên 1] Màn hình nhập tên & mã phòng
+│       │   ├── VideoGrid.jsx         # [Thành viên 1] Lưới video nhiều người & nút Mic/Cam
+│       │   ├── Whiteboard.jsx        # [Thành viên 2] Bảng vẽ HTML5 Canvas & thanh công cụ
+│       │   └── ChatSidebar.jsx       # [Thành viên 2] Khung chat thời gian thực
+│       └── utils/                    # [Làm chung] Hàm hỗ trợ (chuẩn hóa tọa độ, format giờ...)
+├── PHAN_CONG_NHIEM_VU.md             # Chi tiết phân công & lộ trình 4 giai đoạn
 ├── .gitignore
 └── README.md
 ```
 
 ---
 
-## Phân công nhiệm vụ (Mỗi thành viên làm cả Backend & Frontend)
+## Hướng dẫn nhanh khi mới tải code từ Git
 
-Mỗi thành viên phụ trách trọn vẹn một mảng tính năng từ Backend đến Frontend để hiểu rõ luồng dữ liệu đầu-cuối:
+```bat
+git clone https://github.com/Tzin-19/Mini-meeting-whiteboard.git
+cd Mini-meeting-whiteboard
+```
 
-### Thành viên 1: Phòng họp & Truyền tải Video/Audio (Fullstack)
-- **Backend (`backend/src/rooms/`, `backend/src/sockets/`):**
-  - Khởi tạo server Node.js + Socket.io, cấu hình CORS và health check.
-  - Quản lý vòng đời phòng họp: tạo phòng, `join-room`, `leave-room`, xử lý `disconnect`.
-  - Xây dựng WebRTC Signaling Server: chuyển tiếp `webrtc-offer`, `webrtc-answer`, `ice-candidate` và `media-state` (bật/tắt mic, cam).
-- **Frontend (`frontend/src/services/`, `frontend/src/hooks/`, `frontend/src/components/`):**
-  - Màn hình sảnh (`Lobby`): nhập tên, tạo hoặc nhập mã phòng.
-  - Giao diện khung phòng họp (`MeetingRoom`) và thanh điều khiển (Mic, Camera, Chia sẻ màn hình, Rời phòng).
-  - Quản lý kết nối WebRTC (`useWebRTC`) và hiển thị lưới video nhiều người (`VideoGrid`).
+- **Nếu bạn là Thành viên 1 (Phòng họp & Video/Audio):**
+  - Tạo nhánh: `git checkout -b feat/meeting-webrtc`
+  - Làm ở các file gắn nhãn `[Thành viên 1]` và phối hợp các file `[Làm chung]`.
+- **Nếu bạn là Thành viên 2 (Bảng vẽ & Chat):**
+  - Tạo nhánh: `git checkout -b feat/whiteboard-chat`
+  - Làm ở các file gắn nhãn `[Thành viên 2]` và phối hợp các file `[Làm chung]`.
 
-### Thành viên 2: Bảng vẽ cộng tác & Chat thời gian thực (Fullstack)
-- **Backend (`backend/src/rooms/`, `backend/src/sockets/`):**
-  - Nhận và broadcast tọa độ nét vẽ theo thời gian thực (`draw-step`, `clear-board`).
-  - Lưu trữ lịch sử nét vẽ theo từng phòng và gửi lại (`sync-board`) khi có người mới tham gia.
-  - Xử lý sự kiện tin nhắn theo phòng (`chat-message`) kèm thông tin người gửi và thời gian.
-- **Frontend (`frontend/src/components/`, `frontend/src/utils/`):**
-  - Xây dựng bảng vẽ HTML5 Canvas mượt mà (`Whiteboard`) với Pointer Events và tọa độ chuẩn hóa `0..1`.
-  - Thanh công cụ bảng vẽ: bút, tẩy, chọn màu, độ dày nét, xóa bảng, xuất ảnh PNG.
-  - Khung Chat bên cạnh (`ChatSidebar`): hiển thị tin nhắn real-time, tự động cuộn và phân biệt tin nhắn của mình/người khác.
+*(Trước mỗi buổi code, nhớ chạy `git pull origin main` để cập nhật phần làm chung mới nhất).*
+
+---
+
+## Chi tiết công việc (Làm chung & Phụ trách riêng)
+
+### 1. Phần làm chung (Thành viên 1 & Thành viên 2 cùng phối hợp)
+- **Khởi tạo nền tảng dự án:** Dựng khung `backend/` (`server.js`, `rooms/roomManager.js`, `sockets/index.js`) và `frontend/` (`App.jsx`, `services/socket.js`).
+- **Thống nhất quy ước giao tiếp:** Chốt danh sách sự kiện WebSocket và cấu trúc dữ liệu JSON giữa Client và Server.
+- **Ghép nối giao diện tổng thể (`MeetingRoom.jsx`):** Cùng ghép `VideoGrid`, `Whiteboard` và `ChatSidebar` vào chung một layout phòng họp hoàn chỉnh.
+- **Kiểm thử & GitHub:** Test đa người dùng, xử lý rớt mạng, review Pull Request cho nhau và merge vào `main`.
+
+### 2. Phần phụ trách chính của từng thành viên (Fullstack 50/50)
+
+#### Thành viên 1: Phòng họp & Truyền tải Video/Audio (Backend + Frontend)
+- **Backend:** Quản lý vòng đời phòng (`join-room`, `leave-room`, `disconnect`), WebRTC Signaling (`webrtc-offer`, `webrtc-answer`, `ice-candidate`, `media-state`).
+- **Frontend:** `Lobby.jsx`, `useWebRTC.js`, `VideoGrid.jsx` và các nút điều khiển (Mic, Camera, Chia sẻ màn hình, Rời phòng).
+
+#### Thành viên 2: Bảng vẽ cộng tác & Chat thời gian thực (Backend + Frontend)
+- **Backend:** Nhận/broadcast nét vẽ (`draw-step`, `clear-board`), lưu lịch sử bảng vẽ (`sync-board`) và xử lý tin nhắn phòng (`chat-message`).
+- **Frontend:** `Whiteboard.jsx` (HTML5 Canvas, Pointer Events, tọa độ `0..1`, bút, tẩy, màu, độ dày, tải PNG) và `ChatSidebar.jsx`.
 
 ---
 
 ## Quy ước sự kiện WebSocket chung
 
-| Sự kiện | Hướng | Dữ liệu chính | Người phụ trách |
+| Sự kiện | Hướng | Dữ liệu chính | Phụ trách chính |
 | :--- | :--- | :--- | :--- |
 | `join-room` / `leave-room` | Client -> Server | `{ roomId, userName }` | Thành viên 1 |
 | `room-peers` / `user-joined` / `user-left` | Server -> Client | `{ userId, userName, peers }` | Thành viên 1 |

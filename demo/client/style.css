@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@source "../../frontend/src";
+
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+}
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.dot-grid {
+  background-color: #f1f5f9;
+  background-image: radial-gradient(#cbd5e1 0.8px, transparent 1px);
+  background-size: 18px 18px;
+}
+.cover-grid {
+  background-color: #eaf1ff;
+  background-image: radial-gradient(#c5d6f6 1px, transparent 1px);
+  background-size: 22px 22px;
+}
